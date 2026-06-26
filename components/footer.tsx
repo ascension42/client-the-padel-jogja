@@ -1,8 +1,31 @@
+"use client";
+
 import Link from "next/link";
 import Logo from "@/components/logo";
 import { NAV_LINKS, SITE, AYO_URL } from "@/lib/site";
+import { useLang } from "@/lib/i18n";
+
+const COPY = {
+  id: {
+    menu: "Menu",
+    contact: "Kontak",
+    follow: "Ikuti Kami",
+    bookCta: "Book Sekarang",
+    copyright: "© 2026 The Padel Jogja. Semua hak dilindungi.",
+  },
+  en: {
+    menu: "Menu",
+    contact: "Contact",
+    follow: "Follow Us",
+    bookCta: "Book Now",
+    copyright: "© 2026 The Padel Jogja. All rights reserved.",
+  },
+};
 
 export default function Footer() {
+  const { lang } = useLang();
+  const copy = COPY[lang];
+
   return (
     <footer className="bg-tp-navy border-t-2 border-tp-lime/20">
       <div className="mx-auto max-w-7xl px-6 pt-16 pb-8">
@@ -16,7 +39,7 @@ export default function Footer() {
               className="text-white/40 text-sm leading-relaxed max-w-[220px]"
               style={{ fontFamily: "var(--font-space-grotesk)" }}
             >
-              {SITE.tagline.id}
+              {SITE.tagline[lang]}
             </p>
           </div>
 
@@ -26,7 +49,7 @@ export default function Footer() {
               className="text-tp-lime/50 uppercase tracking-[0.2em] text-xs mb-5"
               style={{ fontFamily: "var(--font-barlow-condensed)" }}
             >
-              Menu
+              {copy.menu}
             </h3>
             <ul className="flex flex-col gap-3">
               {NAV_LINKS.map((link) => (
@@ -36,7 +59,7 @@ export default function Footer() {
                     className="text-white/60 hover:text-white transition-colors duration-200 text-sm uppercase tracking-wider"
                     style={{ fontFamily: "var(--font-barlow-condensed)" }}
                   >
-                    {link.id}
+                    {link[lang]}
                   </Link>
                 </li>
               ))}
@@ -49,7 +72,7 @@ export default function Footer() {
               className="text-tp-lime/50 uppercase tracking-[0.2em] text-xs mb-5"
               style={{ fontFamily: "var(--font-barlow-condensed)" }}
             >
-              Kontak
+              {copy.contact}
             </h3>
             <ul
               className="flex flex-col gap-3 text-sm text-white/60"
@@ -74,7 +97,7 @@ export default function Footer() {
                   className="inline-block px-5 py-2 bg-tp-lime text-tp-navy font-bold uppercase tracking-widest text-xs hover:bg-white transition-colors duration-200"
                   style={{ fontFamily: "var(--font-barlow-condensed)" }}
                 >
-                  Book Sekarang
+                  {copy.bookCta}
                 </Link>
               </li>
             </ul>
@@ -86,7 +109,7 @@ export default function Footer() {
               className="text-tp-lime/50 uppercase tracking-[0.2em] text-xs mb-5"
               style={{ fontFamily: "var(--font-barlow-condensed)" }}
             >
-              Follow Us
+              {copy.follow}
             </h3>
             <a
               href={SITE.instagram}
@@ -119,7 +142,7 @@ export default function Footer() {
             className="text-white/25 text-xs"
             style={{ fontFamily: "var(--font-space-grotesk)" }}
           >
-            &copy; 2025 The Padel Jogja. All rights reserved.
+            {copy.copyright}
           </p>
           <p
             className="text-white/25 uppercase tracking-[0.3em] text-xs"

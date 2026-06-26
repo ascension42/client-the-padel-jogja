@@ -10,7 +10,7 @@ interface MarqueeProps {
 
 export default function Marquee({ text, speed = 30, className = "" }: MarqueeProps) {
   const [reversed, setReversed] = useState(false);
-  const repeated = Array(8).fill(text).join(" — ");
+  const repeated = Array(8).fill(text).join("  |  ");
 
   return (
     <div

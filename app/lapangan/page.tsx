@@ -247,7 +247,7 @@ export default function LapanganPage() {
           <div className="relative h-[40vh] min-h-[280px] w-full overflow-hidden">
             <Image
               src="/images/court-blue-overhead.jpg"
-              alt="Vue aérienne des lapangan"
+              alt="Tampilan udara lapangan padel"
               fill
               className="object-cover object-center"
             />

@@ -28,7 +28,7 @@ const spaceGrotesk = Space_Grotesk({
 export const metadata: Metadata = {
   title: "The Padel Jogja | Lapangan Padel Premium di Yogyakarta",
   description:
-    "The Padel Jogja — 4 lapangan padel premium di Yogyakarta. Fasilitas internasional, coaching profesional, komunitas aktif. Booking sekarang.",
+    "The Padel Jogja. 4 lapangan padel premium di Yogyakarta. Fasilitas internasional, coaching profesional, komunitas aktif. Booking sekarang.",
   openGraph: {
     title: "The Padel Jogja",
     description: "4 lapangan padel premium di Yogyakarta",

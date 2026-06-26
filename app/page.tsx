@@ -30,7 +30,7 @@ const COPY = {
     marquee: "THE PADEL JOGJA | 4 COURTS | YOGYAKARTA | BOOKING",
     brandHead: "BUKAN SEKADAR LAPANGAN PADEL",
     brandBody1:
-      "The Padel Jogja menghadirkan empat lapangan premium standar internasional di jantung Yogyakarta. Dua court pink ikonik dan dua court biru -- setiap sesi punya karakternya sendiri.",
+      "The Padel Jogja menghadirkan empat lapangan premium standar internasional di jantung Yogyakarta. Dua court pink ikonik dan dua court biru. Setiap sesi punya karakternya sendiri.",
     brandBody2:
       "Dari pemula yang baru pegang raket hingga pemain kompetitif yang haus kemenangan, fasilitas kami dirancang untuk mendukung setiap level permainan.",
     courtsHead: "EMPAT LAPANGAN",
@@ -70,7 +70,7 @@ const COPY = {
     marquee: "THE PADEL JOGJA | 4 COURTS | YOGYAKARTA | BOOK NOW",
     brandHead: "MORE THAN JUST COURTS",
     brandBody1:
-      "The Padel Jogja brings four internationally-standard premium courts to the heart of Yogyakarta. Two iconic pink courts and two blue courts -- each session has its own character.",
+      "The Padel Jogja brings four internationally-standard premium courts to the heart of Yogyakarta. Two iconic pink courts and two blue courts. Each session has its own character.",
     brandBody2:
       "From beginners picking up a racket for the first time to competitive players chasing victories, our facilities are built to support every level of play.",
     courtsHead: "FOUR COURTS",
@@ -390,7 +390,7 @@ function CommunityTeaser({ copy }: { copy: (typeof COPY)["id"] }) {
 
 function CoachingTeaser({ copy }: { copy: (typeof COPY)["id"] }) {
   return (
-    <section className="py-24 bg-white">
+    <section className="py-24 bg-tp-gray">
       <div className="mx-auto max-w-7xl px-6 grid md:grid-cols-2 gap-16 items-center">
         <SectionReveal direction="left">
           <h2
