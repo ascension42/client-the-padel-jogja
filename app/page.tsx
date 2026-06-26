@@ -23,9 +23,11 @@ const COPY = {
     courtsBtn: "Lihat Lapangan",
     stat1: "Lapangan",
     stat2: "IDR/jam",
+    stat2val: "150k-200k",
     stat3: "Buka",
     stat3val: "Setiap Hari",
     stat4: "Yogyakarta",
+    marquee: "THE PADEL JOGJA | 4 COURTS | YOGYAKARTA | BOOKING",
     brandHead: "BUKAN SEKADAR LAPANGAN PADEL",
     brandBody1:
       "The Padel Jogja menghadirkan empat lapangan premium standar internasional di jantung Yogyakarta. Dua court pink ikonik dan dua court biru -- setiap sesi punya karakternya sendiri.",
@@ -61,9 +63,11 @@ const COPY = {
     courtsBtn: "View Courts",
     stat1: "Courts",
     stat2: "IDR/hour",
+    stat2val: "IDR 150k-200k",
     stat3: "Open",
     stat3val: "Every Day",
     stat4: "Yogyakarta",
+    marquee: "THE PADEL JOGJA | 4 COURTS | YOGYAKARTA | BOOK NOW",
     brandHead: "MORE THAN JUST COURTS",
     brandBody1:
       "The Padel Jogja brings four internationally-standard premium courts to the heart of Yogyakarta. Two iconic pink courts and two blue courts -- each session has its own character.",
@@ -132,32 +136,28 @@ function Hero({ copy }: { copy: (typeof COPY)["id"] }) {
         </motion.p>
 
         <h1
-          className="text-white leading-none mb-0"
+          className="text-white leading-none"
           style={{
             fontFamily: "var(--font-bebas-neue)",
             fontSize: "clamp(72px,15vw,172px)",
           }}
         >
-          <AnimatedText text={copy.heroLine1} mount stagger={0.07} delay={0.3} />
-        </h1>
+          <span className="block">
+            <AnimatedText text={copy.heroLine1} mount stagger={0.07} delay={0.3} />
+          </span>
 
-        {/* Lime rule between title lines */}
-        <motion.div
-          initial={{ scaleX: 0 }}
-          animate={{ scaleX: 1 }}
-          transition={{ delay: 0.65, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-          className="h-[3px] bg-tp-lime mx-auto mb-0 origin-left"
-          style={{ width: "clamp(60px,8vw,100px)" }}
-        />
+          {/* Lime rule between title lines */}
+          <motion.div
+            initial={{ scaleX: 0 }}
+            animate={{ scaleX: 1 }}
+            transition={{ delay: 0.65, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+            className="h-[3px] bg-tp-lime mx-auto mb-0 origin-left"
+            style={{ width: "clamp(60px,8vw,100px)" }}
+          />
 
-        <h1
-          className="text-white leading-none mb-6"
-          style={{
-            fontFamily: "var(--font-bebas-neue)",
-            fontSize: "clamp(72px,15vw,172px)",
-          }}
-        >
-          <AnimatedText text={copy.heroLine2} mount stagger={0.1} delay={0.5} />
+          <span className="block mb-6">
+            <AnimatedText text={copy.heroLine2} mount stagger={0.1} delay={0.5} />
+          </span>
         </h1>
 
         <motion.p
@@ -219,7 +219,7 @@ function StatsBar({ copy }: { copy: (typeof COPY)["id"] }) {
         <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
           {[
             { value: SITE.courts, suffix: "", label: copy.stat1 },
-            { value: 150, suffix: "k–200k", label: copy.stat2 },
+            { value: null, label: copy.stat2, extra: copy.stat2val },
             { value: null, label: copy.stat3, extra: copy.stat3val },
             { value: null, label: copy.stat4 },
           ].map((s, i) => (
@@ -500,7 +500,7 @@ export default function Home() {
       <BrandStatement copy={copy} />
       <div style={{ fontFamily: "var(--font-barlow-condensed)" }}>
         <Marquee
-          text="THE PADEL JOGJA — 4 COURTS — YOGYAKARTA — BOOK NOW"
+          text={copy.marquee}
           className="py-5 bg-tp-navy border-y border-tp-lime/20 text-tp-lime text-2xl uppercase tracking-widest"
         />
       </div>
