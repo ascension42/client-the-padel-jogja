@@ -6,6 +6,7 @@ import { useRef } from "react";
 import { motion, useScroll, useTransform } from "motion/react";
 import { useLang } from "@/lib/i18n";
 import { AYO_URL, SITE } from "@/lib/site";
+import Logo from "@/components/logo";
 import AnimatedText from "@/components/animated-text";
 import SectionReveal from "@/components/section-reveal";
 import ParallaxImage from "@/components/parallax-image";
@@ -26,11 +27,12 @@ const COPY = {
     stat2val: "150k-200k",
     stat3: "Buka",
     stat3val: "Setiap Hari",
-    stat4: "Yogyakarta",
+    stat4: "Lokasi",
+    stat4val: "Yogyakarta",
     marquee: "THE PADEL JOGJA | 4 COURTS | YOGYAKARTA | BOOKING",
     brandHead: "BUKAN SEKADAR LAPANGAN PADEL",
     brandBody1:
-      "The Padel Jogja menghadirkan empat lapangan premium standar internasional di jantung Yogyakarta. Dua court pink ikonik dan dua court biru. Setiap sesi punya karakternya sendiri.",
+      "The Padel Jogja menghadirkan empat lapangan premium standar internasional di jantung Yogyakarta. Satu court pink ikonik dan tiga court biru. Setiap sesi punya karakternya sendiri.",
     brandBody2:
       "Dari pemula yang baru pegang raket hingga pemain kompetitif yang haus kemenangan, fasilitas kami dirancang untuk mendukung setiap level permainan.",
     courtsHead: "EMPAT LAPANGAN",
@@ -66,11 +68,12 @@ const COPY = {
     stat2val: "IDR 150k-200k",
     stat3: "Open",
     stat3val: "Every Day",
-    stat4: "Yogyakarta",
+    stat4: "Location",
+    stat4val: "Yogyakarta",
     marquee: "THE PADEL JOGJA | 4 COURTS | YOGYAKARTA | BOOK NOW",
     brandHead: "MORE THAN JUST COURTS",
     brandBody1:
-      "The Padel Jogja brings four internationally-standard premium courts to the heart of Yogyakarta. Two iconic pink courts and two blue courts. Each session has its own character.",
+      "The Padel Jogja brings four internationally-standard premium courts to the heart of Yogyakarta. One iconic pink court and three blue courts. Each session has its own character.",
     brandBody2:
       "From beginners picking up a racket for the first time to competitive players chasing victories, our facilities are built to support every level of play.",
     courtsHead: "FOUR COURTS",
@@ -135,30 +138,14 @@ function Hero({ copy }: { copy: (typeof COPY)["id"] }) {
           {copy.location}
         </motion.p>
 
-        <h1
-          className="text-white leading-none"
-          style={{
-            fontFamily: "var(--font-bebas-neue)",
-            fontSize: "clamp(72px,15vw,172px)",
-          }}
+        <motion.div
+          initial={{ opacity: 0, y: 24, scale: 0.95 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ delay: 0.3, duration: 1, ease: [0.16, 1, 0.3, 1] }}
+          className="flex justify-center mb-10"
         >
-          <span className="block">
-            <AnimatedText text={copy.heroLine1} mount stagger={0.07} delay={0.3} />
-          </span>
-
-          {/* Lime rule between title lines */}
-          <motion.div
-            initial={{ scaleX: 0 }}
-            animate={{ scaleX: 1 }}
-            transition={{ delay: 0.65, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-            className="h-[3px] bg-tp-lime mx-auto mb-0 origin-left"
-            style={{ width: "clamp(60px,8vw,100px)" }}
-          />
-
-          <span className="block mb-6">
-            <AnimatedText text={copy.heroLine2} mount stagger={0.1} delay={0.5} />
-          </span>
-        </h1>
+          <Logo className="w-[min(58vw,340px)] h-auto" white />
+        </motion.div>
 
         <motion.p
           initial={{ opacity: 0, y: 16 }}
@@ -195,19 +182,6 @@ function Hero({ copy }: { copy: (typeof COPY)["id"] }) {
         </motion.div>
       </div>
 
-      {/* Scroll indicator */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.8 }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1"
-      >
-        <motion.div
-          animate={{ y: [0, 10, 0] }}
-          transition={{ repeat: Infinity, duration: 1.6, ease: "easeInOut" }}
-          className="w-px h-12 bg-gradient-to-b from-tp-lime to-transparent"
-        />
-      </motion.div>
     </section>
   );
 }
@@ -221,7 +195,7 @@ function StatsBar({ copy }: { copy: (typeof COPY)["id"] }) {
             { value: SITE.courts, suffix: "", label: copy.stat1 },
             { value: null, label: copy.stat2, extra: copy.stat2val },
             { value: null, label: copy.stat3, extra: copy.stat3val },
-            { value: null, label: copy.stat4 },
+            { value: null, label: copy.stat4, extra: copy.stat4val },
           ].map((s, i) => (
             <div key={i} className="flex flex-col items-center gap-0.5">
               {s.value !== null ? (
@@ -264,20 +238,17 @@ function BrandStatement({ copy }: { copy: (typeof COPY)["id"] }) {
   return (
     <section className="py-24 md:py-32 overflow-hidden">
       <div className="mx-auto max-w-7xl px-6 grid md:grid-cols-2 gap-12 items-center">
-        <SectionReveal
-          direction="left"
-          className="relative aspect-[3/4] md:aspect-auto md:h-[600px]"
-        >
-          <ParallaxImage strength={0.12} className="h-full w-full">
-            <Image
-              src="/images/hero-sunset-girl.jpg"
-              alt="The Padel Jogja"
-              fill
-              className="object-cover object-center"
-            />
-          </ParallaxImage>
+        <div className="relative aspect-[3/4] md:aspect-auto md:h-[600px] overflow-hidden">
+          <Image
+            src="/images/hero-sunset-girl.jpg"
+            alt="The Padel Jogja"
+            fill
+            className="object-cover object-center"
+            quality={90}
+            sizes="(max-width: 768px) 100vw, 50vw"
+          />
           <div className="absolute inset-0 bg-gradient-to-r from-transparent to-tp-navy/30" />
-        </SectionReveal>
+        </div>
 
         <SectionReveal direction="right" delay={0.1}>
           <div className="flex gap-4 items-start">
@@ -315,9 +286,9 @@ function BrandStatement({ copy }: { copy: (typeof COPY)["id"] }) {
 function CourtsPreview({ copy }: { copy: (typeof COPY)["id"] }) {
   const courts = [
     { name: copy.pinkName, color: "#E8127D", src: "/images/court-pink-1.jpg" },
-    { name: copy.pinkName, color: "#E8127D", src: "/images/court-pink-2.jpg" },
     { name: copy.blueName, color: "#BEFF00", src: "/images/court-blue-1.jpg" },
     { name: copy.blueName, color: "#BEFF00", src: "/images/court-blue-2.jpg" },
+    { name: copy.blueName, color: "#BEFF00", src: "/images/court-blue-net.jpg" },
   ];
 
   return (

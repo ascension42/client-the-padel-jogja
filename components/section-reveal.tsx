@@ -28,7 +28,7 @@ export default function SectionReveal({
       className={className}
       initial={initial}
       whileInView={animate}
-      viewport={{ once: true, margin: "-80px" }}
+      viewport={{ once: true, margin: "0px" }}
       transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1], delay }}
     >
       {children}

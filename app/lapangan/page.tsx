@@ -15,10 +15,10 @@ const COPY = {
       "The Padel Jogja memiliki empat lapangan dengan dua jenis surface berbeda - pink court dengan atmosfer yang ikonik dan blue court yang tenang dan presisi. Semua beratap dan dilengkapi pencahayaan profesional untuk sesi malam hari.",
     pinkTitle: "Pink Court",
     pinkDesc:
-      "Dua lapangan pink ikonik The Padel Jogja. Surface premium dengan grip sempurna, cocok untuk semua level permainan. Tersedia untuk booking regular, private session, dan turnamen.",
+      "Satu lapangan pink ikonik The Padel Jogja. Surface premium dengan grip sempurna, cocok untuk semua level permainan. Tersedia untuk booking regular, private session, dan turnamen.",
     blueTitle: "Blue Court",
     blueDesc:
-      "Dua lapangan blue court dengan suasana berbeda. Surface konsisten dan pencahayaan optimal untuk sesi malam maupun siang hari.",
+      "Tiga lapangan blue court dengan suasana berbeda. Surface konsisten dan pencahayaan optimal untuk sesi malam maupun siang hari.",
     facilitiesHead: "FASILITAS",
     facilities: [
       "Locker room & shower",
@@ -28,11 +28,9 @@ const COPY = {
       "Pro shop",
     ],
     pricingHead: "TARIF",
-    weekday: "Senin – Jumat",
-    weekend: "Sabtu – Minggu",
-    peak: "Peak hours (16.00 – 21.00)",
-    priceWD: "Rp 150.000 / jam",
-    priceWE: "Rp 175.000 / jam",
+    offPeak: "Jam Biasa",
+    peak: "Jam Sibuk (16.00 – 21.00)",
+    priceOffPeak: "Rp 150.000 / jam",
     pricePeak: "Rp 200.000 / jam",
     bookCta: "Booking via Ayo",
     pricingNote:
@@ -45,10 +43,10 @@ const COPY = {
       "The Padel Jogja features four courts with two different surfaces - iconic pink courts and calm, precise blue courts. All are covered with professional LED lighting for evening sessions.",
     pinkTitle: "Pink Court",
     pinkDesc:
-      "Two iconic pink courts. Premium surface with perfect grip, suitable for all levels. Available for regular booking, private sessions, and tournaments.",
+      "One iconic pink court. Premium surface with perfect grip, suitable for all levels. Available for regular booking, private sessions, and tournaments.",
     blueTitle: "Blue Court",
     blueDesc:
-      "Two blue courts with a distinct atmosphere. Consistent surface and optimal lighting for both day and evening sessions.",
+      "Three blue courts with a distinct atmosphere. Consistent surface and optimal lighting for both day and evening sessions.",
     facilitiesHead: "FACILITIES",
     facilities: [
       "Locker room & showers",
@@ -58,11 +56,9 @@ const COPY = {
       "Pro shop",
     ],
     pricingHead: "PRICING",
-    weekday: "Monday – Friday",
-    weekend: "Saturday – Sunday",
-    peak: "Peak hours (4:00 PM – 9:00 PM)",
-    priceWD: "IDR 150,000 / hour",
-    priceWE: "IDR 175,000 / hour",
+    offPeak: "Off-Peak",
+    peak: "Peak Hours (4:00 PM – 9:00 PM)",
+    priceOffPeak: "IDR 150,000 / hour",
     pricePeak: "IDR 200,000 / hour",
     bookCta: "Book via Ayo",
     pricingNote:
@@ -80,11 +76,13 @@ export default function LapanganPage() {
       <section className="relative h-[55vh] min-h-[400px] overflow-hidden flex items-end pb-16">
         <div className="absolute inset-0">
           <Image
-            src="/images/courts-wide.jpg"
+            src="/images/court-pink-cta.jpg"
             alt="The Padel Jogja courts"
             fill
             className="object-cover object-center"
             priority
+            quality={90}
+            sizes="100vw"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-tp-navy via-tp-navy/50 to-transparent" />
         </div>
@@ -131,6 +129,7 @@ export default function LapanganPage() {
                 alt="Pink Court"
                 fill
                 className="object-cover"
+                quality={90}
               />
               <div className="absolute top-4 left-4">
                 <span
@@ -140,14 +139,6 @@ export default function LapanganPage() {
                   Pink Court
                 </span>
               </div>
-            </div>
-            <div className="mt-4 relative aspect-[16/7] overflow-hidden">
-              <Image
-                src="/images/court-pink-2.jpg"
-                alt="Pink Court 2"
-                fill
-                className="object-cover"
-              />
             </div>
           </SectionReveal>
           <SectionReveal direction="right" delay={0.1}>
@@ -322,10 +313,9 @@ export default function LapanganPage() {
               {c.pricingHead}
             </h2>
           </SectionReveal>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8 max-w-2xl mx-auto">
             {[
-              { label: c.weekday, price: c.priceWD, accent: false },
-              { label: c.weekend, price: c.priceWE, accent: false },
+              { label: c.offPeak, price: c.priceOffPeak, accent: false },
               { label: c.peak, price: c.pricePeak, accent: true },
             ].map((p, i) => (
               <SectionReveal key={i} delay={i * 0.08}>

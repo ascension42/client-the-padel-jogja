@@ -3,7 +3,6 @@ import { Bebas_Neue, Barlow_Condensed, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import Nav from "@/components/nav";
 import Footer from "@/components/footer";
-import Cursor from "@/components/cursor";
 import { LangProvider } from "@/lib/i18n";
 
 const bebasNeue = Bebas_Neue({
@@ -29,6 +28,10 @@ export const metadata: Metadata = {
   title: "The Padel Jogja | Lapangan Padel Premium di Yogyakarta",
   description:
     "The Padel Jogja. 4 lapangan padel premium di Yogyakarta. Fasilitas internasional, coaching profesional, komunitas aktif. Booking sekarang.",
+  icons: {
+    icon: "/images/logo.png",
+    apple: "/images/logo.png",
+  },
   openGraph: {
     title: "The Padel Jogja",
     description: "4 lapangan padel premium di Yogyakarta",
@@ -48,7 +51,6 @@ export default function RootLayout({
     >
       <body>
         <LangProvider>
-          <Cursor />
           <Nav />
           {children}
           <Footer />

@@ -79,7 +79,7 @@ export default function CoachingPage() {
       {/* Hero */}
       <section className="relative h-[55vh] min-h-[400px] overflow-hidden flex items-end pb-16">
         <div className="absolute inset-0">
-          <Image src="/images/player-action-pink2.jpg" alt="Coaching" fill className="object-cover object-top" />
+          <Image src="/images/player-woman-focus.jpg" alt="Coaching" fill className="object-cover object-center" quality={90} sizes="100vw" />
           <div className="absolute inset-0 bg-gradient-to-t from-tp-navy via-tp-navy/50 to-transparent" />
         </div>
         <div className="relative z-10 mx-auto max-w-7xl px-6 w-full">

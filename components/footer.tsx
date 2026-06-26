@@ -28,22 +28,33 @@ export default function Footer() {
 
   return (
     <footer className="bg-tp-navy border-t-2 border-tp-lime/20">
-      <div className="mx-auto max-w-7xl px-6 pt-16 pb-8">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
-          {/* Col 1: Brand */}
-          <div className="flex flex-col gap-5">
-            <Link href="/">
-              <Logo className="h-10 w-auto" white />
-            </Link>
-            <p
-              className="text-white/40 text-sm leading-relaxed max-w-[220px]"
-              style={{ fontFamily: "var(--font-space-grotesk)" }}
-            >
-              {SITE.tagline[lang]}
-            </p>
-          </div>
+      <div className="mx-auto max-w-5xl px-6 pt-16 pb-8">
 
-          {/* Col 2: Menu */}
+        {/* Brand — centered */}
+        <div className="flex flex-col items-center text-center mb-14">
+          <Link href="/">
+            <Logo className="h-16 w-auto" white />
+          </Link>
+          <p
+            className="text-white/40 text-sm mt-5 mb-7"
+            style={{ fontFamily: "var(--font-space-grotesk)" }}
+          >
+            {SITE.tagline[lang]}
+          </p>
+          <Link
+            href={AYO_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center px-7 py-3 bg-tp-lime text-tp-navy font-bold uppercase tracking-widest text-sm hover:bg-white transition-colors duration-200"
+            style={{ fontFamily: "var(--font-barlow-condensed)" }}
+          >
+            {copy.bookCta}
+          </Link>
+        </div>
+
+        {/* 3 nav columns */}
+        <div className="border-t border-white/5 pt-12 grid grid-cols-1 sm:grid-cols-3 gap-10 mb-12 text-center">
+          {/* Menu */}
           <div>
             <h3
               className="text-tp-lime/50 uppercase tracking-[0.2em] text-xs mb-5"
@@ -66,7 +77,7 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Col 3: Contact */}
+          {/* Contact */}
           <div>
             <h3
               className="text-tp-lime/50 uppercase tracking-[0.2em] text-xs mb-5"
@@ -89,21 +100,10 @@ export default function Footer() {
                   @the.padeljogja
                 </a>
               </li>
-              <li className="pt-1">
-                <Link
-                  href={AYO_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-block px-5 py-2 bg-tp-lime text-tp-navy font-bold uppercase tracking-widest text-xs hover:bg-white transition-colors duration-200"
-                  style={{ fontFamily: "var(--font-barlow-condensed)" }}
-                >
-                  {copy.bookCta}
-                </Link>
-              </li>
             </ul>
           </div>
 
-          {/* Col 4: Follow */}
+          {/* Follow */}
           <div>
             <h3
               className="text-tp-lime/50 uppercase tracking-[0.2em] text-xs mb-5"
@@ -115,7 +115,7 @@ export default function Footer() {
               href={SITE.instagram}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-2 text-white/60 hover:text-white transition-colors duration-200 text-sm"
+              className="inline-flex items-center justify-center gap-2 text-white/60 hover:text-white transition-colors duration-200 text-sm"
               style={{ fontFamily: "var(--font-space-grotesk)" }}
             >
               <svg
@@ -137,6 +137,7 @@ export default function Footer() {
           </div>
         </div>
 
+        {/* Bottom bar */}
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-8 border-t border-white/5">
           <p
             className="text-white/25 text-xs"

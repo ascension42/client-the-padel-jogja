@@ -49,12 +49,6 @@ export default function Nav() {
     };
   }, [menuOpen]);
 
-  const logoEl = (
-    <Link href="/" className="flex items-center">
-      <Logo className="h-10 w-auto" white />
-    </Link>
-  );
-
   return (
     <header
       className="fixed top-0 left-0 right-0 z-50 transition-all duration-500"
@@ -66,18 +60,21 @@ export default function Nav() {
           : "1px solid transparent",
       }}
     >
-      <div className="mx-auto max-w-7xl px-6 flex items-center justify-between h-[72px]">
-        {logoEl}
+      <div className="mx-auto max-w-7xl px-6 relative flex items-center justify-between h-[72px]">
+        {/* Logo */}
+        <Link href="/" className="flex items-center relative z-10">
+          <Logo className="h-14 w-auto" white />
+        </Link>
 
-        {/* Desktop nav */}
-        <nav className="hidden md:flex items-center gap-8">
+        {/* Desktop nav — absolutely centered on the bar */}
+        <nav className="hidden md:flex items-center gap-8 absolute inset-x-0 justify-center pointer-events-none">
           {NAV_LINKS.map((link) => {
             const isActive = pathname === link.href;
             return (
               <Link
                 key={link.href}
                 href={link.href}
-                className="relative text-white/60 hover:text-white transition-colors duration-200 uppercase tracking-widest text-sm pb-1"
+                className="relative text-white/60 hover:text-white transition-colors duration-200 uppercase tracking-widest text-sm pb-1 pointer-events-auto"
                 style={{ fontFamily: "var(--font-barlow-condensed)" }}
               >
                 {link[lang]}
@@ -93,7 +90,7 @@ export default function Nav() {
           })}
         </nav>
 
-        <div className="hidden md:flex items-center gap-4">
+        <div className="hidden md:flex items-center gap-4 relative z-10">
           <LangToggle />
           <Link
             href={AYO_URL}
