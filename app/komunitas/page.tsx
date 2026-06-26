@@ -11,7 +11,7 @@ const COPY = {
   id: {
     hero: "KOMUNITAS",
     heroSub: "Pemain aktif, acara rutin, dan semangat padel yang tumbuh setiap hari",
-    intro: "The Padel Jogja bukan hanya lapangan — ini adalah rumah bagi pemain padel Yogyakarta. Dari pemula yang baru belajar hingga pemain berpengalaman yang haus kompetisi, semua ada di sini.",
+    intro: "The Padel Jogja bukan hanya lapangan, ini adalah rumah bagi pemain padel Yogyakarta. Dari pemula yang baru belajar hingga pemain berpengalaman yang haus kompetisi, semua ada di sini.",
     galleryHead: "MOMEN BERSAMA",
     eventsHead: "PROGRAM REGULER",
     events: [
@@ -27,7 +27,7 @@ const COPY = {
   en: {
     hero: "COMMUNITY",
     heroSub: "Active players, regular events, and a passion for padel that grows every day",
-    intro: "The Padel Jogja is more than courts — it is home for Yogyakarta's padel players. From beginners picking up a racket for the first time to experienced players craving competition, everyone belongs here.",
+    intro: "The Padel Jogja is more than courts. It is home for Yogyakarta's padel players. From beginners picking up a racket for the first time to experienced players craving competition, everyone belongs here.",
     galleryHead: "MOMENTS TOGETHER",
     eventsHead: "REGULAR PROGRAMS",
     events: [
